@@ -66,7 +66,7 @@ ZTEST_USER(led_user, test_led_get_info)
 		uint8_t col;
 
 		ret = led_get_info(led_ctrl, led, &info);
-		if (ret == -ENOTSUP) {
+		if (ret == -ENOSYS || ret == -ENOTSUP) {
 			TC_PRINT("led_get_info() syscall is not supported.\n");
 			ztest_test_skip();
 			return;
